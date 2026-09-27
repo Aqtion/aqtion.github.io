@@ -16,8 +16,8 @@ export default function Home() {
         </p>
         <p className="blurb">
           I'm an undergraduate student researcher at UIUC studying robot
-          manipulation policy enhancement via world models and generalized value
-          functions under PhD student Shivansh Patel. I'm broadly interested in
+          manipulation policy enhancement via world models and value estimation via generative flow matching policies
+          under PhD student Shivansh Patel. I'm broadly interested in
           problems related to robotics, deep learning, and computer vision, but
           enjoy building anything and everything that I find interesting and
           worthwhile.
