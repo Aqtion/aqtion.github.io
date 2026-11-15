@@ -1,21 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Computer Modern font via Google Fonts fallback. If you host your own font, replace the import. */
-@import url('https://fonts.googleapis.com/css2?family=Computer+Modern+Bright:wght@400;700&display=swap');
-
+/* Paper background with a plain serif; components themselves stay simple. */
 :root{
-  --bg: #ffffff;
-  --fg: #0b1220;
-  --muted: #5b6b73;
+  --bg: #f6f2e8;
+  --paper: #fbf8f1;
+  --fg: #2b2a28;
+  --graphite: #3b3a38;
+  --muted: #6f6b63;
+  --rule: #ded7c7;
+  --serif: 'STIX Two Text', 'Times New Roman', Times, serif;
 }
+
+*, *::before, *::after{box-sizing:border-box}
 
 body {
   margin: 0;
-  font-family: 'Computer Modern Bright', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: var(--serif);
+  font-size: 16px;
   color: var(--fg);
-  background: var(--bg);
+  background-color: var(--bg);
+  /* paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -24,9 +33,14 @@ code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Courier New', monospace;
 }
 
+h1, h2, h3{font-family: var(--serif); font-weight:600; line-height:1.15}
+
+.app-root{min-height:100vh;display:flex;flex-direction:column}
+.app-root > main{flex:1;display:flex;flex-direction:column}
+
 /* Navbar */
 .navbar{
-  border-bottom: 1px solid #e6e9ee;
+  border-bottom: 1px solid var(--rule);
   padding: 18px 28px;
 }
 .nav-inner{
@@ -52,8 +66,40 @@ code {
 .tab.active{color:var(--fg);font-weight:700}
 
 /* Home */
-.home-simple{display:flex;align-items:center;justify-content:center;padding:64px 18px}
-.home-content{max-width:760px;text-align:left}
+.home-simple{flex:1;display:flex;flex-direction:column;align-items:center}
+/* The text sits on a pane of glass, like the floor of a glass-bottomed boat:
+   the sharks glide past underneath it. */
+.home-content{
+  position:relative;
+  z-index:2;
+  max-width:800px;
+  text-align:left;
+  margin:36px 18px;
+  padding:30px 34px 32px;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.7);
+  background:
+    linear-gradient(125deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 34%, rgba(255,255,255,.03) 60%, rgba(255,255,255,.16) 100%),
+    rgba(246,243,234,.14);
+  -webkit-backdrop-filter:blur(2.5px) saturate(1.2) brightness(1.03);
+  backdrop-filter:blur(2.5px) saturate(1.2) brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(120,130,140,.18),
+    inset 0 0 26px rgba(255,255,255,.3),
+    0 12px 34px rgba(40,50,60,.16),
+    0 2px 6px rgba(40,50,60,.1);
+}
+/* a streak of light across the glass */
+.home-content::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(112deg, transparent 38%, rgba(255,255,255,.2) 45%, rgba(255,255,255,.04) 52%, transparent 60%);
+}
+.home-content > *{position:relative}
 .home-content .headshot{
   width:120px;
   height:120px;
@@ -63,21 +109,91 @@ code {
 }
 .home-content .name{font-size:36px;margin:0 0 6px}
 .home-content .role{font-size:16px;color:var(--muted);margin:0 0 12px}
-.home-content .blurb{font-size:15px;line-height:1.6;color:#17202a}
-.links{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.links a, .links button{color:var(--fg);text-decoration:underline;font-size:15px;background:none;border:0;padding:0;cursor:pointer}
-.links button:hover, .links a:hover{color:#1a2933}
+.home-content .blurb{font-size:16px;line-height:1.6;color:var(--fg);margin:0}
+.links{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 
 /* Generic nav-link class for any location */
-.nav-link{color:var(--fg);text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;font-size:15px}
+.nav-link, .links a, .links button{
+  color:var(--fg);
+  font-family:var(--serif);
+  font-size:16px;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+}
+.nav-link:hover, .links a:hover, .links button:hover{color:#000}
 .nav-link.active{font-weight:700}
+
+/* The drawing is a single image pinned to the bottom of the home page. The
+   text sits over its sky and far ridges; .land just holds room for the rest. */
+.home-simple{position:relative;overflow:hidden}
+.scene-image{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+  user-select:none;
+  /* if the page is taller than the drawing, its top melts into the paper */
+  -webkit-mask-image:linear-gradient(to bottom, transparent, #000 7%);
+  mask-image:linear-gradient(to bottom, transparent, #000 7%);
+}
+.sky{
+  position:relative;
+  flex:1;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.land{
+  width:100%;
+  /* the hills are 1849/2400 of the width; the text overlaps the hazy top fifth */
+  aspect-ratio:2400 / 1480;
+}
+
+/* Sharks swimming in the sky, underneath the text */
+.sharks{
+  position:absolute;
+  /* the sky, plus the haze above the far ridges */
+  inset:0 0 -8vw 0;
+  z-index:1;
+  pointer-events:none;
+}
+.shark{
+  position:absolute;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  opacity:0;
+  transition:opacity .8s ease;
+  will-change:transform;
+  /* a soft shadow, as if gliding just above the paper */
+  filter:drop-shadow(5px 9px 4px rgba(40,34,20,.16));
+}
+.shark.is-ready{opacity:var(--shark-opacity, .95)}
+.shark-slice{
+  position:absolute;
+  transform-origin:100% 50%;
+}
+.shark-skin{
+  position:absolute;
+  top:0;
+  left:0;
+  background-repeat:no-repeat;
+}
 
 /* Papershelf */
 .papershelf{padding:64px 20px}
 .papers-content{max-width:760px;margin:0 auto}
-.papers-content h2{font-size:24px;margin-bottom:12px}
+.papers-content h2{font-size:26px;margin:0 0 12px}
 .paper-list{list-style:none;padding:0;margin:0}
-.paper-item{padding:16px 0;border-bottom:1px solid #eef2f5}
+.paper-item{padding:16px 0;border-bottom:1px solid var(--rule)}
 .paper-title{font-weight:700;color:var(--fg);text-decoration:none}
 .paper-meta{color:var(--muted);font-size:14px;margin-top:6px}
 
@@ -93,26 +209,26 @@ code {
   margin-top:12px;
 }
 .paper-card{
-  border:1px solid #e9eef2;
+  border:1px solid var(--rule);
   border-radius:8px;
   padding:14px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(15,20,25,0.04);
+  background:var(--paper);
+  box-shadow:0 1px 4px rgba(40,34,20,0.05);
   transition:transform .12s ease, box-shadow .12s ease;
 }
-.paper-card:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(15,20,25,0.08)}
+.paper-card:hover{transform:translateY(-4px);box-shadow:0 6px 20px rgba(40,34,20,0.1)}
 .paper-card .paper-title{display:block;font-weight:700;color:var(--fg);margin-bottom:8px;text-decoration:none}
 .paper-card .paper-meta{color:var(--muted);font-size:13px}
 
 /* Projects Page */
 .projects-page{padding:64px 20px}
 .projects-content{max-width:980px;margin:0 auto}
-.projects-content h2{font-size:24px;margin-bottom:8px}
-.projects-intro{font-size:15px;color:var(--muted);margin-bottom:28px}
+.projects-content h2{font-size:28px;margin:8px 0 6px}
+.projects-intro{font-size:16px;color:var(--muted);margin:0 0 28px}
 
 .projects-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));
   gap:20px;
 }
 
@@ -123,11 +239,11 @@ code {
 }
 
 .project-card{
-  border:1px solid #e9eef2;
+  border:1px solid var(--rule);
   border-radius:12px;
   overflow:hidden;
-  background:#fff;
-  box-shadow:0 1px 4px rgba(15,20,25,0.04);
+  background:var(--paper);
+  box-shadow:0 1px 4px rgba(40,34,20,0.05);
   transition:transform .15s ease, box-shadow .15s ease;
   height:100%;
   display:flex;
@@ -136,14 +252,14 @@ code {
 
 .project-card:hover{
   transform:translateY(-6px);
-  box-shadow:0 8px 24px rgba(15,20,25,0.12);
+  box-shadow:0 8px 24px rgba(40,34,20,0.14);
 }
 
 .project-image-wrapper{
   width:100%;
   height:200px;
   overflow:hidden;
-  background:#f5f7f9;
+  background:#ece6d8;
 }
 
 .project-image{
@@ -160,8 +276,8 @@ code {
 }
 
 .project-title{
-  font-size:18px;
-  font-weight:700;
+  font-size:20px;
+  font-weight:600;
   margin:0 0 8px;
   color:var(--fg);
 }
@@ -175,20 +291,20 @@ code {
 
 .winner-badge{
   display:inline-block;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:0.04em;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.02em;
   color:#6f4b00;
   background:#fff4cf;
   border:1px solid #f1db95;
   border-radius:10px;
-  padding:4px 8px;
+  padding:3px 9px;
   margin-top:10px;
   align-self:flex-start;
 }
 
 .project-description{
-  font-size:14px;
+  font-size:15px;
   line-height:1.5;
   color:var(--muted);
   margin:0;
@@ -197,4 +313,10 @@ code {
 /* Footer */
 .site-footer{
   margin-top: auto;
+  font-size:15px;
+}
+
+@media (max-width: 520px){
+  .home-content{margin:22px 12px;padding:22px 20px 24px}
+  .home-content .name{font-size:32px}
 }

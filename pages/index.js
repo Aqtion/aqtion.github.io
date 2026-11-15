@@ -1,6 +1,7 @@
 import React from "react"
 import Head from "next/head"
 import Link from "next/link"
+import Sharks from "../components/Sharks"
 
 export default function Home() {
   return (
@@ -8,6 +9,17 @@ export default function Home() {
       <Head>
         <title>Keshav — Home</title>
       </Head>
+      {/* One drawing behind everything: sky at the top, road and hills below.
+          Made from a photo by scripts/pencil-from-photo.mjs. */}
+      <img
+        className="scene-image"
+        src="/skyline.webp"
+        width="2400"
+        height="3200"
+        alt="Coloured pencil drawing of a two-lane road winding over green hills under a wide sky"
+      />
+      <div className="sky">
+      <Sharks />
       <div className="home-content">
         <img src="/headshot.JPG" alt="Keshav Badrinath" className="headshot" />
         <h1 className="name">Keshav Badrinath</h1>
@@ -56,6 +68,8 @@ export default function Home() {
           </a>
         </div>
       </div>
+      </div>
+      <div className="land" aria-hidden="true" />
     </section>
   )
 }
