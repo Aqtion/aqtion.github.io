@@ -36,6 +36,9 @@ export default function Home() {
         </p>
 
         <div className="links">
+          <Link href="/papers" className="nav-link">
+            Papers
+          </Link>
           <Link href="/projects" className="nav-link">
             Projects
           </Link>
