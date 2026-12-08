@@ -117,9 +117,6 @@ export default function Papers() {
           ← Home
         </Link>
         <h2>Papers</h2>
-        <p className="projects-intro">
-          Research publications. <strong>Bold</strong> marks me.
-        </p>
 
         <div className="pub-list">
           {papers.map((p) => (
