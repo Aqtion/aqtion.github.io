@@ -37,9 +37,9 @@ export default function Home() {
                 I'm an undergraduate student researcher at UIUC. Most recently,
                 I worked on value estimation via generative flow matching
                 policies. I'm broadly interested in robotics and deep learning,
-                and have been exploring fast RL via differentiable simulators
-                for humanoids and making cool, principled model architectures to
-                do a variety of tasks.
+                and have been exploring fast RL for robust, varied dexterous
+                manipulation via differentiable simulators for humanoids and
+                making principled model architectures to do a variety of tasks.
               </p>
               <div className="links">
                 <a
